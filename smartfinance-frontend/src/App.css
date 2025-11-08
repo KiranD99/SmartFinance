@@ -1,0 +1,31 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background-color:rgb(22, 22, 35);
+  border-bottom: 2px solid #000; /* Black outline at bottom */
+  box-sizing: border-box;
+  color: white;
+}
+
+
+.page-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color:#f3f4f6;
+}

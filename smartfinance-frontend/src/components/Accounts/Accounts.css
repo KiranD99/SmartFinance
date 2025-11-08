@@ -1,0 +1,16 @@
+.accounts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.accounts-form {
+  display: flex;
+  gap: 10px;
+}
+
+.accounts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}

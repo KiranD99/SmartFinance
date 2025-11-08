@@ -1,0 +1,16 @@
+# Frontend / Node.js
+smartfinance-frontend/node_modules/
+smartfinance-frontend/dist/
+smartfinance-frontend/.vite/
+
+# Backend / Python
+smartfinance_backend/__pycache__/
+smartfinance_backend/env/
+smartfinance_backend/*.pyc
+smartfinance_backend/*.sqlite3
+
+# VSCode
+.vscode/
+
+# OS files
+.DS_Store

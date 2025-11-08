@@ -1,0 +1,36 @@
+.savings-card {
+  background-color: #ff9800;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 250px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.savings-amount {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.savings-amount.positive {
+  color: #a5d6a7;
+}
+
+.savings-amount.negative {
+  color: #ef9a9a;
+}
+
+.savings-growth {
+  margin-top: 5px;
+  font-size: 0.9rem;
+}
+
+.savings-growth.positive {
+  color: #a5d6a7;
+}
+
+.savings-growth.negative {
+  color: #ef9a9a;
+}
