@@ -27,63 +27,51 @@ Backend API (Django REST Framework)
         |
         v
 Database (MySQL)
-Infrastructure & Platform
-Containerization: Docker
 
-CI/CD: GitHub Actions
+## Infrastructure & Platform
+**Containerization**: Docker
 
-Cloud: AWS EC2
+**CI/CD**: GitHub Actions
 
-Orchestration: Kubernetes
+**Cloud**: AWS EC2
 
-Monitoring: AWS CloudWatch
+**Orchestration**: Kubernetes
+
+**Monitoring**: AWS CloudWatch
 (Prometheus & Grafana planned)
 
-🛠 Tech Stack
-Frontend
+## 🛠 Tech Stack
+**Frontend**
 React
-
 Redux
-
 HTML, CSS
-
 Chart.js
 
-Backend
+**Backend**
 Django
-
 Django REST Framework
-
 Python
 
-Database
+**Database**
 MySQL
 
-DevOps & Cloud
+**DevOps & Cloud**
 Docker
-
 GitHub Actions (CI)
-
 AWS EC2
-
 Kubernetes (manifests)
-
 CloudWatch
 
-🔁 SRE & DevOps Focus Areas
-This project is intentionally structured to demonstrate Site Reliability Engineering principles:
+## 🔁 SRE & DevOps Focus Areas
+This project is intentionally structured to demonstrate **Site Reliability Engineering principles**:
 
 Automated CI/CD using GitHub Actions
-
 Containerized services for environment consistency
-
 Scalability readiness via Kubernetes deployments
-
 Observability hooks using CloudWatch logging
-
 Infrastructure awareness for production environments
 
-⚙ CI/CD Pipeline
+## ⚙ CI/CD Pipeline
 Triggered on every push to the main branch
 
 Builds Docker images for frontend and backend
