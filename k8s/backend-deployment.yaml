@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartfinance_backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smartfinance_backend
+  template:
+    metadata:
+      labels:
+        app: smartfinance_backend
+    spec:
+      containers:
+        - name: backend
+          image: smartfinance_backend:latest
+          ports:
+            - containerPort: 8000
