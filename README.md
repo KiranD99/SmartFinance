@@ -19,7 +19,7 @@ This project is actively evolving with cloud and DevOps improvements.
 
 ## 🏗 Architecture Overview
 
-```text
+
 Client (React + Redux)
         |
         v
@@ -73,76 +73,52 @@ Infrastructure awareness for production environments
 
 ## ⚙ CI/CD Pipeline
 Triggered on every push to the main branch
-
 Builds Docker images for frontend and backend
-
 Validates build consistency before deployment
 
-Future improvements include automated deployments and rollback strategies.
-
-☸ Kubernetes Setup
+## ☸ Kubernetes Setup
 Backend deployed using Kubernetes Deployment
-
 Services exposed internally via ClusterIP
-
 Replica-based scaling supported
 
-This setup reflects a production-ready foundation suitable for scaling.
-
-📊 Monitoring & Observability
+## 📊 Monitoring & Observability
 Application and system logs collected via AWS CloudWatch
-
 Container logs available through Docker
-
 Metrics visualization using Prometheus + Grafana (planned)
 
-🧪 Local Development Setup
-Prerequisites
+## 🧪 Local Development Setup
+**Prerequisites**
 Docker & Docker Compose
-
 Node.js (v18+)
-
 Python (3.10+)
-
 MySQL
 
-Run Backend
-bash
-Copy code
+**Run Backend**
 cd smartfinance-backend
 pip install -r requirements.txt
 python manage.py runserver
-Run Frontend
-bash
-Copy code
+
+**Run Frontend**
 cd smartfinance-frontend
 npm install
 npm run dev
-🧭 Project Status
+
+## 🧭 Project Status
 Core application features: ✅ Completed
-
 Dashboard graphs: 🟡 In progress
-
 Dockerization: ✅ Implemented
-
 CI/CD pipeline: ✅ Implemented
-
 Kubernetes manifests: ✅ Implemented
-
 Monitoring & alerts: 🟡 Partial / Planned
 
-🔮 Planned Improvements
+## 🔮 Planned Improvements
 Prometheus & Grafana integration
-
 Infrastructure as Code (Terraform)
-
 Load balancer and autoscaling
-
 Alerting and incident response simulation
-
 Security hardening (IAM policies, secrets management)
 
-👤 Author
+## 👤 Author
 Kiran Devarakonda
 GitHub: https://github.com/KiranD99
 
