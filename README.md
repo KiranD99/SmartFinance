@@ -19,7 +19,7 @@ This project is actively evolving with cloud and DevOps improvements.
 
 ## 🏗 Architecture Overview
 
-
+```text
 Client (React + Redux)
         |
         v
@@ -27,6 +27,7 @@ Backend API (Django REST Framework)
         |
         v
 Database (MySQL)
+```
 
 ## Infrastructure & Platform
 **Containerization**: Docker
@@ -42,84 +43,87 @@ Database (MySQL)
 
 ## 🛠 Tech Stack
 **Frontend**
-React
-Redux
-HTML, CSS
-Chart.js
+- React
+- Redux
+- HTML, CSS
+- Chart.js
 
 **Backend**
-Django
-Django REST Framework
-Python
+- Django
+- Django REST Framework
+- Python
 
 **Database**
-MySQL
+- MySQL
 
 **DevOps & Cloud**
-Docker
-GitHub Actions (CI)
-AWS EC2
-Kubernetes (manifests)
-CloudWatch
+- Docker
+- GitHub Actions (CI)
+- AWS EC2
+- Kubernetes (manifests)
+- CloudWatch
 
 ## 🔁 SRE & DevOps Focus Areas
-This project is intentionally structured to demonstrate **Site Reliability Engineering principles**:
-
-Automated CI/CD using GitHub Actions
-Containerized services for environment consistency
-Scalability readiness via Kubernetes deployments
-Observability hooks using CloudWatch logging
-Infrastructure awareness for production environments
+- This project is intentionally structured to demonstrate **Site Reliability Engineering principles**:
+- Automated CI/CD using GitHub Actions
+- Containerized services for environment consistency
+- Scalability readiness via Kubernetes deployments
+- Observability hooks using CloudWatch logging
+- Infrastructure awareness for production environments
 
 ## ⚙ CI/CD Pipeline
-Triggered on every push to the main branch
-Builds Docker images for frontend and backend
-Validates build consistency before deployment
+- Triggered on every push to the main branch
+- Builds Docker images for frontend and backend
+- Validates build consistency before deployment
 
 ## ☸ Kubernetes Setup
-Backend deployed using Kubernetes Deployment
-Services exposed internally via ClusterIP
-Replica-based scaling supported
+- Backend deployed using Kubernetes Deployment
+- Services exposed internally via ClusterIP
+- Replica-based scaling supported
 
 ## 📊 Monitoring & Observability
-Application and system logs collected via AWS CloudWatch
-Container logs available through Docker
-Metrics visualization using Prometheus + Grafana (planned)
+- Application and system logs collected via AWS CloudWatch
+- Container logs available through Docker
+- Metrics visualization using Prometheus + Grafana (planned)
 
 ## 🧪 Local Development Setup
 **Prerequisites**
-Docker & Docker Compose
-Node.js (v18+)
-Python (3.10+)
-MySQL
+- Docker & Docker Compose
+- Node.js (v18+)
+- Python (3.10+)
+- MySQL
 
 **Run Backend**
+```bash
 cd smartfinance-backend
 pip install -r requirements.txt
 python manage.py runserver
+```
 
 **Run Frontend**
+```bash
 cd smartfinance-frontend
 npm install
 npm run dev
+```
 
 ## 🧭 Project Status
-Core application features: ✅ Completed
-Dashboard graphs: 🟡 In progress
-Dockerization: ✅ Implemented
-CI/CD pipeline: ✅ Implemented
-Kubernetes manifests: ✅ Implemented
-Monitoring & alerts: 🟡 Partial / Planned
+- Core application features: ✅ Completed
+- Dashboard graphs: 🟡 In progress
+- Dockerization: ✅ Implemented
+- CI/CD pipeline: ✅ Implemented
+- Kubernetes manifests: ✅ Implemented
+- Monitoring & alerts: 🟡 Partial / Planned
 
 ## 🔮 Planned Improvements
-Prometheus & Grafana integration
-Infrastructure as Code (Terraform)
-Load balancer and autoscaling
-Alerting and incident response simulation
-Security hardening (IAM policies, secrets management)
+- Prometheus & Grafana integration
+- Infrastructure as Code (Terraform)
+- Load balancer and autoscaling
+- Alerting and incident response simulation
+- Security hardening (IAM policies, secrets management)
 
 ## 👤 Author
-Kiran Devarakonda
-GitHub: https://github.com/KiranD99
+- Kiran Devarakonda
+- GitHub: https://github.com/KiranD99
 
 This project reflects my interest in building reliable, scalable, and production-ready systems, combining application development with DevOps and SRE practices.
