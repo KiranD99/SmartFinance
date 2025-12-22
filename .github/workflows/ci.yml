@@ -18,4 +18,4 @@ jobs:
 
       - name: Build backend Docker image
         run: |
-          docker build -t smartfinance-backend ./smartfinance_backend
+          docker build -t smartfinance_backend ./smartfinance_backend
