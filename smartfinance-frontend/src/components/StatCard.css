@@ -1,0 +1,64 @@
+.stat-card {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 34, 39, 0.95),
+    rgba(20, 23, 27, 0.95)
+  );
+  border-radius: 14px;
+  padding: 20px 22px;
+  min-width: 240px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Header */
+.stat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stat-card-header h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #b0b6c3;
+  margin: 0;
+}
+
+.stat-icon {
+  font-size: 16px;
+  color: #7a8290;
+}
+
+/* Main value */
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* Delta (growth) */
+.stat-delta {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.stat-delta.positive {
+  color: #3ddc97; /* green */
+}
+
+.stat-delta.negative {
+  color: #ff5c5c; /* red */
+}

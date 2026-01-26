@@ -1,0 +1,19 @@
+.recent-transactions-card {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  height: 350px; /* 🔥 fixed window */
+  display: flex;
+  flex-direction: column;
+}
+
+.transactions-scroll {
+  margin-top: 10px;
+  overflow-y: auto; /* 🔥 scroll INSIDE */
+  flex: 1;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+}

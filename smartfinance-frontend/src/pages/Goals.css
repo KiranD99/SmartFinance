@@ -1,0 +1,28 @@
+.goals-page {
+  padding: 24px;
+}
+
+.goal-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.goal-form input,
+.goal-form select {
+  padding: 6px;
+}
+
+.goal-form button {
+  background: #1976d2;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}

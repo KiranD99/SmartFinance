@@ -2,9 +2,9 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Sidebar from './components/Sidebar/Sidebar';
 import Navbar from './components/Navbar/Navbar';
 import Dashboard from './pages/Dashboard'; // <-- use Dashboard page
-import Accounts from './components/Accounts/Accounts';
-import Transactions from './components/Transactions/Transactions';
-import Goals from './components/Goals/Goals';
+import Accounts from './pages/Accounts';
+import Transactions from './pages/Transactions';
+import Goals from './pages/Goals';
 import Investments from './components/Investments/Investments';
 import Loans from './components/Loans/Loans';
 import Subscriptions from './components/Subscriptions/Subscriptions';

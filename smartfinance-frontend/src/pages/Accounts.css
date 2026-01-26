@@ -1,0 +1,30 @@
+.accounts-page {
+  padding: 24px;
+}
+
+.account-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.account-form input {
+  padding: 8px;
+}
+
+.account-form button {
+  padding: 8px 16px;
+}
+
+.total-balance {
+  margin-bottom: 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* 🔥 KEY PART */
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}

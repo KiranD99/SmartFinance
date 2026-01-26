@@ -2,7 +2,7 @@ from rest_framework import viewsets
 from .models import Account, Transaction, Goal, Loan, Subscription, Investment, MonthlyIncome, MonthlyExpense
 from .serializers.account_serializer import AccountSerializer
 from .serializers.transaction_serializer import TransactionSerializer
-from .serializers.goal_serializer import GoalSerializer
+from api.serializers.goal_serializer import GoalSerializer
 from .serializers.loan_serializer import LoanSerializer
 from .serializers.subscription_serializer import SubscriptionSerializer
 from .serializers.investment_serializer import InvestmentSerializer
@@ -14,11 +14,11 @@ class AccountViewSet(viewsets.ModelViewSet):
     serializer_class = AccountSerializer
 
 class TransactionViewSet(viewsets.ModelViewSet):
-    queryset = Transaction.objects.all()
+    queryset = Transaction.objects.all().order_by("-date")
     serializer_class = TransactionSerializer
 
 class GoalViewSet(viewsets.ModelViewSet):
-    queryset = Goal.objects.all()
+    queryset = Goal.objects.all().order_by("deadline")
     serializer_class = GoalSerializer
 
 class LoanViewSet(viewsets.ModelViewSet):

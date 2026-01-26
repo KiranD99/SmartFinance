@@ -1,0 +1,23 @@
+.account-card {
+  padding: 16px;
+  background: #150f3b;
+  border-radius: 8px;
+}
+
+.account-card h3 {
+  margin-bottom: 8px;
+  color: white
+
+}
+.account-card p {
+    color: white
+}
+.delete-btn {
+  margin-top: 12px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}

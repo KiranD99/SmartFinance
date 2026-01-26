@@ -1,58 +1,84 @@
-import React, { useState, useEffect } from "react";
-import TotalBalanceCard from "../components/TotalBalanceCard/TotalBalanceCard";
-import MonthlyIncomeCard from "../components/MonthlyIncomeCard/MonthlyIncomeCard";
-import MonthlyExpenseCard from "../components/MonthlyExpenseCard/MonthlyExpenseCard";
-import NetSavingsCard from "../components/NetSavingsCard/NetSavingsCard";
-import YearlyFinanceChart from "../components/Charts/YearlyFinanceChart"; // import chart
+import {useEffect, useState} from 'react';
+import StatCard from "../components/StatCard";
+import api from "../api";
 import "./Dashboard.css";
+import ExpenseDonutChart from "../analysis/components/ExpenseDonutChart";
+import IncomeExpenseBarChart from "../analysis/components/IncomeExpenseBarChart";
+import IncomeExpenseSavingsLineChart from "../analysis/components/IncomeExpenseSavingsLineChart";
+
+
 
 const Dashboard = () => {
-  const [accounts, setAccounts] = useState([]);
-  const [monthlyIncome, setMonthlyIncome] = useState(
-    () => JSON.parse(localStorage.getItem("monthlyIncome")) || 0
-  );
-  const [monthlyExpense, setMonthlyExpense] = useState(
-    () => JSON.parse(localStorage.getItem("monthlyExpense")) || 0
-  );
+  const [stats, setStats] = useState(null);
 
   useEffect(() => {
-    // Replace with API call later
-    setAccounts([
-      { bankName: "Bank A", balance: 5000 },
-      { bankName: "Bank B", balance: 3000 },
-    ]);
+    const fetchDashboardSummary = async () => {
+      try {
+        const res = await api.get("analysis/dashboard/summary/");
+
+        setStats({
+          totalBalance: res.data.total_balance,
+          balanceChange: 0, // 🔜 compute later
+          income: 0,        // 🔜 backend next
+          incomeChange: 0,
+          expenses: 0,
+          expenseChange: 0,
+          netSavings: 0,
+          savingsChange: 0,
+        });
+      } catch (err) {
+        console.error("Dashboard summary error:", err);
+      }
+    };
+
+    fetchDashboardSummary();
   }, []);
 
-  // Save to localStorage for persistence
-  useEffect(() => {
-    localStorage.setItem("monthlyIncome", JSON.stringify(monthlyIncome));
-  }, [monthlyIncome]);
-
-  useEffect(() => {
-    localStorage.setItem("monthlyExpense", JSON.stringify(monthlyExpense));
-  }, [monthlyExpense]);
+  if (!stats) return null;
 
   return (
-    <div className="dashboard-container">
-      <div className="cards-row">
-        <TotalBalanceCard accounts={accounts} />
-        <MonthlyIncomeCard
-          monthlyIncome={monthlyIncome}
-          setMonthlyIncome={setMonthlyIncome}
+    <div className="dashboard-page">
+      <div className="dashboard-cards">
+        <StatCard
+          title="Total Balance"
+          value={stats.totalBalance}
+          delta={stats.balanceChange}
+          isPositive={stats.balanceChange >= 0}
         />
-        <MonthlyExpenseCard
-          monthlyExpense={monthlyExpense}
-          setMonthlyExpense={setMonthlyExpense}
+
+        <StatCard
+          title="Monthly Income"
+          value={stats.income}
+          delta={stats.incomeChange}
+          isPositive={stats.incomeChange >= 0}
         />
-        <NetSavingsCard
-          monthlyIncome={monthlyIncome}
-          monthlyExpense={monthlyExpense}
+
+        <StatCard
+          title="Monthly Expenses"
+          value={stats.expenses}
+          delta={stats.expenseChange}
+          isPositive={stats.expenseChange <= 0}
+        />
+
+        <StatCard
+          title="Net Savings"
+          value={stats.netSavings}
+          delta={stats.savingsChange}
+          isPositive={stats.savingsChange >= 0}
         />
       </div>
 
-      <div className="charts-row" style={{ marginTop: "30px" }}>
-        <YearlyFinanceChart />
+      {/* ANALYTICS */}
+      <div className="dashboard-analytics">
+        <h3>Expense Breakdown</h3>
+        <ExpenseDonutChart />
       </div>
+
+      <div className="dashboard-bar-chart">
+        <IncomeExpenseBarChart />
+      </div>
+
+      <IncomeExpenseSavingsLineChart />
     </div>
   );
 };

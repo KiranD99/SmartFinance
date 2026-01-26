@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import api from "../../api/api"; // Make sure this points to your axios instance
+import api from "../../api/api";
 import "./Subscriptions.css";
 
 const Subscriptions = () => {
@@ -12,7 +12,7 @@ const Subscriptions = () => {
   });
   const [editId, setEditId] = useState(null);
 
-  // Fetch all subscriptions from backend
+  // Fetch all subscriptions from backend(A)
   const fetchSubscriptions = async () => {
     try {
       const res = await api.get("subscriptions/");

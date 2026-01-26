@@ -13,8 +13,8 @@ from .views import (
 
 router = DefaultRouter()
 router.register(r'accounts', AccountViewSet)
-router.register(r'transactions', TransactionViewSet)
-router.register(r'goals', GoalViewSet)
+router.register(r"transactions", TransactionViewSet)
+router.register(r"goals", GoalViewSet)
 router.register(r'loans', LoanViewSet)
 router.register(r'subscriptions', SubscriptionViewSet)
 router.register(r'investments', InvestmentViewSet)

@@ -1,6 +1,9 @@
 from django.db import models
+from django.utils import timezone
+from django.contrib.auth.models import User
 
 class Account(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
     bank_name = models.CharField(max_length=100)
     balance = models.DecimalField(max_digits=10, decimal_places=2)
 
@@ -9,21 +12,80 @@ class Account(models.Model):
 
 
 class Transaction(models.Model):
-    date = models.DateField()
+
+    TRANSACTION_TYPE_CHOICES = [
+        ("income", "Income"),
+        ("expense", "Expense"),
+    ]
+
+    CATEGORY_CHOICES = [
+        # Expense
+        ("Food", "Food"),
+        ("Transportation", "Transportation"),
+        ("Bills & Utilities", "Bills & Utilities"),
+        ("Shopping", "Shopping"),
+        ("Entertainment", "Entertainment"),
+        ("Health", "Health"),
+        ("Education", "Education"),
+        ("Rent", "Rent"),
+        ("Travel", "Travel"),
+        ("Subscriptions", "Subscriptions"),
+        ("Other", "Other"),
+
+        # Income
+        ("Salary", "Salary"),
+        ("Freelance", "Freelance"),
+        ("Business", "Business"),
+        ("Investment", "Investment"),
+        ("Gift", "Gift"),
+    ]
+
+    date = models.DateField(auto_now_add=True)
     description = models.CharField(max_length=255)
-    category = models.CharField(max_length=100)
+    category = models.CharField(max_length=100, choices=CATEGORY_CHOICES)
     amount = models.DecimalField(max_digits=10, decimal_places=2)
-    type = models.CharField(max_length=20)  # Income / Expense
+    type = models.CharField(
+        max_length=10,
+        choices=TRANSACTION_TYPE_CHOICES
+    )
 
     def __str__(self):
         return f"{self.description} - {self.amount}"
 
 
 class Goal(models.Model):
+
+    CATEGORY_CHOICES = [
+        ("Emergency", "Emergency"),
+        ("Transportation", "Transportation"),
+        ("Travel", "Travel"),
+        ("Home", "Home"),
+        ("Education", "Education"),
+        ("Investment", "Investment"),
+        ("Other", "Other"),
+    ]
+
     name = models.CharField(max_length=100)
-    target_amount = models.DecimalField(max_digits=10, decimal_places=2)
-    saved_amount = models.DecimalField(max_digits=10, decimal_places=2)
+    target_amount = models.DecimalField(max_digits=12, decimal_places=2)
+    saved_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    is_halted = models.BooleanField(default=False)
+
+    # TEMPORARY null=True
+    category = models.CharField(
+        max_length=50,
+        choices=CATEGORY_CHOICES,
+        null=True,
+        blank=True
+    )
+
     deadline = models.DateField()
+
+    # TEMPORARY null=True
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return self.name

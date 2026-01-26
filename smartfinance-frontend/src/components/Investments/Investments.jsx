@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import api from "../../api/api"; // make sure api.js exports axios instance
+import api from "../../api/api";
 import "./Investments.css";
 
 const Investments = () => {
@@ -153,8 +153,8 @@ const Investments = () => {
             <p>Date: {inv.date_of_investment}</p>
             {inv.return_rate && <p>Return Rate: {inv.return_rate}</p>}
             <div className="investment-actions">
-              <button onClick={() => startEdit(inv)}>✏️ Edit</button>
-              <button onClick={() => deleteInvestment(inv.id)}>🗑️ Delete</button>
+              <button onClick={() => startEdit(inv)}>Edit</button>
+              <button onClick={() => deleteInvestment(inv.id)}>Delete</button>
             </div>
           </div>
         ))}
