@@ -2,21 +2,13 @@ from django.db.models import Sum
 from api.models import Transaction
 
 
-def expense_donut_data(user):
-    if not user or user.is_anonymous:
-        expenses = (
-            Transaction.objects
-            .filter(type="expense")
-            .values("category")
-            .annotate(total=Sum("amount"))
-        )
-    else:
-        expenses = (
-            Transaction.objects
-            .filter(user=user, type="expense")
-            .values("category")
-            .annotate(total=Sum("amount"))
-        )
+def expense_donut_data(user=None):
+    expenses = (
+        Transaction.objects
+        .filter(type__iexact="expense")
+        .values("category")
+        .annotate(total=Sum("amount"))
+    )
 
     total_expense = sum(item["total"] for item in expenses)
 

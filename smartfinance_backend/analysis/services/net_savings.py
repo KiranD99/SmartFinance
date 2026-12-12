@@ -6,12 +6,14 @@ from savings.models import SavingsEntry
 
 
 def monthly_net_savings(user, year, month):
+    if user is None or not user.is_authenticated:
+        user = None  # dev mode: no scoping
+
     # Total expense for month
     expense = (
         Transaction.objects
         .filter(
-            user=user,
-            type="expense",
+            type__iexact="expense",
             date__year=year,
             date__month=month
         )
@@ -21,7 +23,7 @@ def monthly_net_savings(user, year, month):
     # Budget for month
     budget = (
         MonthlyBudget.objects
-        .filter(user=user, year=year, month=month)
+        .filter(year=year, month=month, **({"user": user} if user else {}))
         .first()
     )
     budget_amount = budget.amount if budget else 0
@@ -32,7 +34,7 @@ def monthly_net_savings(user, year, month):
     # Personal savings
     personal_savings = (
         SavingsEntry.objects
-        .filter(user=user, date__year=year, date__month=month)
+        .filter(date__year=year, date__month=month, **({"user": user} if user else {}))
         .aggregate(total=Sum("amount"))["total"] or 0
     )
 

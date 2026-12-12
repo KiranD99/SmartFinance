@@ -7,4 +7,3 @@ class TransactionSerializer(serializers.ModelSerializer):
         model = Transaction
         fields = [
             "id", "date", "description", "category", "amount", "type"]
-        read_only_fields = ["date"]

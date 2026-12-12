@@ -15,7 +15,7 @@ def income_vs_expense_monthly(year=None):
     data_map = {m: {"income": 0, "expense": 0} for m in range(1, 13)}
 
     for row in qs:
-        data_map[row["month"]][row["type"]] = float(row["total"])
+        data_map[row["month"]][row["type"].lower()] = float(row["total"])
 
     result = []
     for month in range(1, 13):
