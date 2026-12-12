@@ -4,7 +4,8 @@ smartfinance-frontend/dist/
 smartfinance-frontend/.vite/
 
 # Backend / Python
-smartfinance_backend/__pycache__/
+__pycache__/
+*.pyc
 smartfinance_backend/env/
 smartfinance_backend/*.pyc
 smartfinance_backend/*.sqlite3
@@ -14,3 +15,4 @@ smartfinance_backend/*.sqlite3
 
 # OS files
 .DS_Store
+.venv*/
