@@ -1,10 +1,11 @@
 import {useEffect, useState} from 'react';
 import StatCard from "../components/StatCard";
+import PaymentsDueCard from "../components/PaymentsDue/PaymentsDueCard";
+import ExpenseCard from "../components/ExpenseCard/ExpenseCard";
+import DashboardCharts from "../dashboard/DashboardCharts";
+import NetWorthCard from "../components/NetWorth/NetWorthCard";
 import api from "../api/api";
 import "./Dashboard.css";
-import ExpenseDonutChart from "../analysis/components/ExpenseDonutChart";
-import IncomeExpenseBarChart from "../analysis/components/IncomeExpenseBarChart";
-import IncomeExpenseSavingsLineChart from "../analysis/components/IncomeExpenseSavingsLineChart";
 
 
 
@@ -12,6 +13,7 @@ const Dashboard = () => {
   const [stats, setStats] = useState(null);
 
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7)); // YYYY-MM
+  const [refreshKey, setRefreshKey] = useState(0);
   const [editingIncome, setEditingIncome] = useState(false);
   const [incomeInput, setIncomeInput] = useState("");
   const [incomeError, setIncomeError] = useState("");
@@ -24,6 +26,11 @@ const Dashboard = () => {
       incomeChange: 0,
       expenses: d.monthly_expenses,
       expenseChange: 0,
+      personalExpenses: d.personal_expenses ?? d.monthly_expenses,
+      fixedPayments: d.fixed_payments ?? 0,
+      fixedPaid: d.fixed_paid ?? 0,
+      expenseLimit: d.expense_limit ?? null,
+      limitInherited: !!d.limit_inherited,
       netSavings: d.net_savings,
       savingsChange: 0,
     });
@@ -39,7 +46,7 @@ const Dashboard = () => {
     };
 
     fetchDashboardSummary();
-  }, [month]);
+  }, [month, refreshKey]);
 
   const openIncomeEditor = () => {
     setIncomeInput(stats.income ? String(stats.income) : "");
@@ -56,6 +63,7 @@ const Dashboard = () => {
     try {
       const res = await api.put("analysis/dashboard/monthly-income/", { amount, month });
       applySummary(res.data);
+      setRefreshKey((k) => k + 1); // redraw the graphs with the new income
       setEditingIncome(false);
     } catch (err) {
       setIncomeError(err.response?.data?.error || "Could not save income");
@@ -63,6 +71,12 @@ const Dashboard = () => {
   };
 
   if (!stats) return null;
+
+  // "This Month's" for the current month, otherwise the picked month's name
+  const isCurrentMonth = month === new Date().toISOString().slice(0, 7);
+  const monthLabel = isCurrentMonth
+    ? "This Month's"
+    : `${new Date(`${month}-01`).toLocaleString("en-IN", { month: "short", year: "numeric" })}`;
 
   return (
     <div className="dashboard-page">
@@ -87,19 +101,26 @@ const Dashboard = () => {
         />
 
         <StatCard
-          title="Monthly Income"
+          title={`${monthLabel} Income`}
           value={stats.income}
           onClick={openIncomeEditor}
           delta={stats.incomeChange}
           isPositive={stats.incomeChange >= 0}
         />
 
-        <StatCard
-          title="Monthly Expenses"
-          value={stats.expenses}
-          delta={stats.expenseChange}
-          isPositive={stats.expenseChange <= 0}
+        <ExpenseCard
+          title={`${monthLabel} Expenses`}
+          spent={stats.expenses}
+          limit={stats.expenseLimit}
+          inherited={stats.limitInherited}
+          personal={stats.personalExpenses}
+          fixed={stats.fixedPayments}
+          fixedPaid={stats.fixedPaid}
+          month={month}
+          onSaved={applySummary}
         />
+
+        <PaymentsDueCard onChanged={() => setRefreshKey((k) => k + 1)} />
 
         <StatCard
           title="Net Savings"
@@ -107,6 +128,8 @@ const Dashboard = () => {
           delta={stats.savingsChange}
           isPositive={stats.savingsChange >= 0}
         />
+
+        <NetWorthCard refreshKey={refreshKey} />
       </div>
 
       {editingIncome && (
@@ -136,17 +159,8 @@ const Dashboard = () => {
         </div>
       )}
 
-      {/* ANALYTICS */}
-      <div className="dashboard-analytics">
-        <h3>Expense Breakdown</h3>
-        <ExpenseDonutChart />
-      </div>
-
-      <div className="dashboard-bar-chart">
-        <IncomeExpenseBarChart />
-      </div>
-
-      <IncomeExpenseSavingsLineChart />
+      {/* GRAPHS: two per row, click one to expand it */}
+      <DashboardCharts month={month} refreshKey={refreshKey} />
     </div>
   );
 };

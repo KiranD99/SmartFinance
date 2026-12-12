@@ -26,6 +26,8 @@ urlpatterns = [
     path('api/', include('api.urls')),  # all api routes including accounts
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path("api/auth/", include("userauth.urls")),
     path("api/analysis/", include("analysis.urls")),
+    path("api/planner/", include("planner.urls")),
 
 ]

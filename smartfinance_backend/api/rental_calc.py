@@ -65,3 +65,23 @@ def rental_metrics(rental, now=None):
         "monthly_equivalent": money(monthly_equivalent) if monthly_equivalent is not None else None,
         "duration_hours": round((billed_until - start).total_seconds() / 3600, 1) if billed_until else 0,
     }
+
+
+def rent_period_for_month(rental, year, month):
+    """(period_index, due_date) of the recurring rent falling due in the month, else None.
+
+    Only monthly/yearly rentals recur; a period counts only if it starts before the end."""
+    if rental.rate_unit not in ("monthly", "yearly"):
+        return None
+    start = timezone.localtime(rental.start_at)
+    step = 1 if rental.rate_unit == "monthly" else 12
+    for k in range(0, 2000):
+        due = add_months(start.date(), step * k)
+        if (due.year, due.month) > (year, month):
+            return None
+        if (due.year, due.month) == (year, month):
+            period_start = timezone.make_aware(datetime.combine(due, start.time()), start.tzinfo)
+            if rental.end_at is not None and period_start >= rental.end_at:
+                return None
+            return k, due
+    return None

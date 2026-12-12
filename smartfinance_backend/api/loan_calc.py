@@ -17,6 +17,13 @@ def add_months(d, months):
     return date(year, month, min(d.day, calendar.monthrange(year, month)[1]))
 
 
+def emi_due_date(loan, k):
+    """Due date of the k-th EMI (k starts at 1)."""
+    if loan.first_emi_date:
+        return add_months(loan.first_emi_date, k - 1)
+    return add_months(loan.start_date, k)
+
+
 def calculated_emi(principal, annual_rate, tenure, interest_type):
     principal, annual_rate = Decimal(principal), Decimal(annual_rate)
     if tenure <= 0:
@@ -53,8 +60,8 @@ def loan_metrics(loan, paid, today=None):
         loan.principal, loan.interest_rate, loan.tenure_months, loan.interest_type
     )
     total_payable = money(emi * loan.tenure_months)
-    closed = paid >= loan.tenure_months
-    next_due = None if closed else add_months(loan.start_date, paid + 1)
+    closed = paid >= loan.tenure_months or loan.closed_at is not None
+    next_due = None if closed else emi_due_date(loan, paid + 1)
     days_to_due = (next_due - today).days if next_due else None
     if closed:
         status = "Closed"
@@ -69,13 +76,13 @@ def loan_metrics(loan, paid, today=None):
         "total_payable": total_payable,
         "total_interest": money(total_payable - Decimal(loan.principal)),
         "emis_paid": paid,
-        "emis_remaining": max(loan.tenure_months - paid, 0),
+        "emis_remaining": 0 if closed else max(loan.tenure_months - paid, 0),
         "progress_percent": round(min(paid / loan.tenure_months * 100, 100), 1) if loan.tenure_months else 0,
-        "outstanding": outstanding_principal(
+        "outstanding": Decimal("0.00") if closed else outstanding_principal(
             loan.principal, loan.interest_rate, loan.tenure_months, loan.interest_type, emi, paid
         ),
         "next_due_date": next_due,
         "days_to_due": days_to_due,
         "status": status,
-        "end_date": add_months(loan.start_date, loan.tenure_months),
+        "end_date": emi_due_date(loan, loan.tenure_months),
     }

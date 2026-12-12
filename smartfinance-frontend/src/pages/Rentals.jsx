@@ -61,6 +61,7 @@ const Rentals = () => {
   const [editId, setEditId] = useState(null);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("All");
+  const [openHistory, setOpenHistory] = useState(null);
 
   const withTime = form.rate_unit === "hourly";
 
@@ -142,6 +143,15 @@ const Rentals = () => {
       fetchRentals();
     } catch (err) {
       alert(err.response?.data?.error || "Could not update the rental.");
+    }
+  };
+
+  const payRent = async (r, month, undo) => {
+    try {
+      await api.post(`rentals/${r.id}/${undo ? "undo-payment" : "mark-paid"}/`, { month });
+      fetchRentals();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not update the payment.");
     }
   };
 
@@ -279,6 +289,49 @@ const Rentals = () => {
                 )}
               </dl>
               {r.notes && <small className="rental-notes">{r.notes}</small>}
+
+              {(() => {
+                // Show one payment at a time: the earliest unpaid; once it's paid, the next one pops up.
+                const next = r.rent_schedule.find((p) => !p.paid);
+                const shownPay = next || r.rent_schedule[r.rent_schedule.length - 1];
+                if (!shownPay) return null;
+                return (
+                  <div className="rental-rent">
+                    <b>{next ? "Rent to pay" : "Rent - all paid up"}</b>
+                    <div className={`rental-rent-row ${shownPay.paid ? "paid" : ""}`}>
+                      <span>
+                        {new Date(`${shownPay.month}-01`).toLocaleString("en-IN", { month: "long", year: "numeric" })}
+                        {" · "}due {fmt(shownPay.due_date, false)}
+                        <br />
+                        <strong>{shownPay.paid ? "✓ Paid " : ""}{formatINR(shownPay.amount)}</strong>
+                      </span>
+                      {shownPay.paid ? (
+                        <button onClick={() => payRent(r, shownPay.month, true)}>Undo</button>
+                      ) : (
+                        <button className="pay" onClick={() => payRent(r, shownPay.month, false)}>Mark paid</button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {r.payments.length > 0 && (
+                <div className="rental-history">
+                  <button className="link" onClick={() => setOpenHistory(openHistory === r.id ? null : r.id)}>
+                    {openHistory === r.id ? "Hide" : "Show"} payment history ({r.payments.length})
+                  </button>
+                  {openHistory === r.id && (
+                    <ul>
+                      {r.payments.map((p) => (
+                        <li key={p.id}>
+                          <span>Due {fmt(p.due_date, false)} · paid {fmt(p.paid_on, false)}</span>
+                          <b>{formatINR(p.amount)}</b>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
 
               <div className="rental-actions">
                 {r.status === "Active" && <button className="pay" onClick={() => markReturned(r)}>Mark returned</button>}

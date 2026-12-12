@@ -52,3 +52,13 @@
 }
 .dashboard-month { margin-bottom: 14px; }
 .dashboard-month input { padding: 4px 8px; }
+
+@media (min-width: 1201px) {
+  .dashboard-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Keep everything inside the page width so it only scrolls vertically */
+.dashboard-page { max-width: 100%; min-width: 0; }
+.dashboard-cards > * { min-width: 0; }
+.dashboard-analytics, .dashboard-bar-chart { max-width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box; }
+.dashboard-page .recharts-responsive-container { min-width: 0; }

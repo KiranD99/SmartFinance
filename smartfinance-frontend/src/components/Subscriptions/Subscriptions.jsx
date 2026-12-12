@@ -26,6 +26,8 @@ const Subscriptions = () => {
   const [planKey, setPlanKey] = useState(""); // selected suggested plan index, or CUSTOM
   const [editId, setEditId] = useState(null);
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [openHistory, setOpenHistory] = useState(null);
 
   const platform = findPlatform(form.name);
   const plans = platform?.plans || [];
@@ -111,22 +113,94 @@ const Subscriptions = () => {
     }
   };
 
-  const perMonth = subs.reduce((t, s) => t + Number(s.monthly_cost), 0);
-  const perYear = subs.reduce((t, s) => t + Number(s.yearly_cost), 0);
+  const payRenewal = async (sub, month, undo) => {
+    try {
+      await api.post(`subscriptions/${sub.id}/${undo ? "undo-payment" : "mark-paid"}/`, { month });
+      fetchSubs();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not update the payment.");
+    }
+  };
+
+  const cancelSub = async (sub) => {
+    if (!window.confirm(`Cancel ${sub.name}? It stops renewing and leaves your totals. Payments already recorded are kept.`)) return;
+    try {
+      await api.post(`subscriptions/${sub.id}/cancel/`);
+      fetchSubs();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not cancel.");
+    }
+  };
+
+  const pauseSub = async (sub) => {
+    if (!window.confirm(`Pause ${sub.name}? It stops renewing and leaves your totals until you resume it. Payments already recorded are kept.`)) return;
+    try {
+      await api.post(`subscriptions/${sub.id}/pause/`);
+      fetchSubs();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not pause.");
+    }
+  };
+
+  const resumeSub = async (sub) => {
+    const today = new Date();
+    const def = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    const date = window.prompt(`Resume ${sub.name}. When does billing restart? (YYYY-MM-DD)`, def);
+    if (date === null) return;
+    try {
+      await api.post(`subscriptions/${sub.id}/resume/`, { renewal_date: date.trim() });
+      fetchSubs();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not resume.");
+    }
+  };
+
+  const reactivate = async (sub) => {
+    try {
+      await api.post(`subscriptions/${sub.id}/reactivate/`);
+      fetchSubs();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not reactivate.");
+    }
+  };
+
+  const active = subs.filter((s) => s.status === "Active");
+  const sumAmount = (list) => list.reduce((t, s) => t + Number(s.amount), 0);
+  const monthlyPlans = sumAmount(active.filter((s) => s.billing_cycle === "monthly"));
+  const yearlyPlans = sumAmount(active.filter((s) => s.billing_cycle === "yearly"));
+  const perYear = active.reduce((t, s) => t + Number(s.yearly_cost), 0);
+  // Actually still to pay this calendar month (yearly plans only appear in the month they renew)
+  const now = new Date();
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const toPayThisMonth = active.reduce(
+    (t, s) =>
+      t + s.payment_schedule.filter((p) => p.month === thisMonth && !p.paid).reduce((a, p) => a + Number(p.amount), 0),
+    0
+  );
+  const shown = filter === "All" ? subs : subs.filter((s) => s.status === filter);
 
   return (
     <div className="subscriptions-page">
       <h1>Subscriptions</h1>
 
       <div className="sub-summary">
-        <div><span>Active subscriptions</span><b>{subs.length}</b></div>
-        <div><span>Cost per month</span><b>{formatINR(perMonth)}</b></div>
-        <div><span>Cost per year</span><b>{formatINR(perYear)}</b></div>
+        <div><span>Active subscriptions</span><b>{active.length}</b></div>
+        <div><span>Monthly plans</span><b>{formatINR(monthlyPlans)}</b><small>per month</small></div>
+        <div><span>Yearly plans</span><b>{formatINR(yearlyPlans)}</b><small>per year - not counted monthly</small></div>
+        <div><span>Total per year</span><b>{formatINR(perYear)}</b></div>
+        <div><span>Still to pay this month</span><b>{formatINR(toPayThisMonth)}</b></div>
       </div>
 
-      <button className="add-sub-btn" onClick={() => (showForm ? closeForm() : setShowForm(true))}>
-        {showForm ? "Cancel" : "+ Add Subscription"}
-      </button>
+      <div className="sub-toolbar">
+        <button className="add-sub-btn" onClick={() => (showForm ? closeForm() : setShowForm(true))}>
+          {showForm ? "Cancel" : "+ Add Subscription"}
+        </button>
+        <div className="sub-filters">
+          {["All", "Active", "Paused", "Cancelled"].map((f) => (
+            <button key={f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>{f}</button>
+          ))}
+        </div>
+      </div>
 
       {showForm && (
         <div className="sub-form">
@@ -191,15 +265,15 @@ const Subscriptions = () => {
         </div>
       )}
 
-      {subs.length === 0 && <p>No subscriptions yet.</p>}
+      {shown.length === 0 && <p>{subs.length === 0 ? "No subscriptions yet." : `No ${filter.toLowerCase()} subscriptions.`}</p>}
 
       <div className="sub-list">
-        {subs.map((sub) => (
-          <div className="sub-card" key={sub.id}>
+        {shown.map((sub) => (
+          <div className={`sub-card ${sub.status.toLowerCase()}`} key={sub.id}>
             <div className="sub-head">
               <h3>{sub.name}</h3>
-              <span className={`sub-cycle ${sub.billing_cycle}`}>
-                {sub.billing_cycle === "monthly" ? "Monthly" : "Yearly"}
+              <span className={`sub-cycle ${sub.status !== "Active" ? sub.status.toLowerCase() : sub.billing_cycle}`}>
+                {sub.status !== "Active" ? sub.status : sub.billing_cycle === "monthly" ? "Monthly" : "Yearly"}
               </span>
             </div>
             <small>{[sub.plan_name, sub.category].filter(Boolean).join(" · ")}</small>
@@ -207,13 +281,67 @@ const Subscriptions = () => {
               {formatINR(sub.amount)}
               <span>/{sub.billing_cycle === "monthly" ? "month" : "year"}</span>
             </p>
-            {sub.billing_cycle === "yearly" && (
-              <small>≈ {formatINR(sub.monthly_cost)} per month</small>
+            {sub.status === "Active" ? (
+              <p className={`sub-renew ${sub.days_to_renewal <= 7 ? "soon" : ""}`}>
+                Renews {fmtDate(sub.next_renewal)} ({renewText(sub.days_to_renewal)})
+              </p>
+            ) : sub.status === "Paused" ? (
+              <p className="sub-renew">Paused since {fmtDate(sub.paused_at)} - not renewing</p>
+            ) : (
+              <p className="sub-renew">Cancelled on {fmtDate(sub.cancelled_at)}</p>
             )}
-            <p className={`sub-renew ${sub.days_to_renewal <= 7 ? "soon" : ""}`}>
-              Renews {fmtDate(sub.next_renewal)} ({renewText(sub.days_to_renewal)})
-            </p>
+
+            {(() => {
+              // One payment at a time: the earliest unpaid renewal; once paid, the next one pops up.
+              const next = sub.payment_schedule.find((p) => !p.paid);
+              const row = next || sub.payment_schedule[sub.payment_schedule.length - 1];
+              if (!row) return null;
+              return (
+                <div className="sub-pay">
+                  <b>{next ? "Renewal to pay" : "Renewal - all paid up"}</b>
+                  <div className={`sub-pay-row ${row.paid ? "paid" : ""}`}>
+                    <span>
+                      {new Date(`${row.month}-01`).toLocaleString("en-IN", { month: "long", year: "numeric" })}
+                      {" · "}due {fmtDate(row.due_date)}
+                      <br />
+                      <strong>{row.paid ? "✓ Paid " : ""}{formatINR(row.amount)}</strong>
+                    </span>
+                    {row.paid ? (
+                      <button onClick={() => payRenewal(sub, row.month, true)}>Undo</button>
+                    ) : (
+                      <button className="pay" onClick={() => payRenewal(sub, row.month, false)}>Mark paid</button>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {sub.payments.length > 0 && (
+              <div className="sub-history">
+                <button className="link" onClick={() => setOpenHistory(openHistory === sub.id ? null : sub.id)}>
+                  {openHistory === sub.id ? "Hide" : "Show"} payment history ({sub.payments.length})
+                </button>
+                {openHistory === sub.id && (
+                  <ul>
+                    {sub.payments.map((p) => (
+                      <li key={p.id}>
+                        <span>Due {fmtDate(p.due_date)} · paid {fmtDate(p.paid_on)}</span>
+                        <b>{formatINR(p.amount)}</b>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
             <div className="sub-actions">
+              {sub.status === "Active" && <button onClick={() => pauseSub(sub)}>Pause</button>}
+              {sub.status === "Paused" && <button className="pay" onClick={() => resumeSub(sub)}>Resume</button>}
+              {sub.status !== "Cancelled" ? (
+                <button onClick={() => cancelSub(sub)}>Cancel subscription</button>
+              ) : (
+                <button onClick={() => reactivate(sub)}>Reactivate</button>
+              )}
               <button onClick={() => startEdit(sub)}>Edit</button>
               <button className="danger" onClick={() => remove(sub)}>Delete</button>
             </div>

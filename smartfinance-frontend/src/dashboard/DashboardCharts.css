@@ -1,0 +1,56 @@
+/* Two graphs per row; every card has the same compact size and opens full-size on click */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+@media (max-width: 900px) { .charts-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.chart-card {
+  min-width: 0; height: 300px; box-sizing: border-box; padding: 16px 18px 12px; color: #fff; cursor: pointer;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(30, 34, 39, 0.95), rgba(20, 23, 27, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform .2s, border-color .2s;
+}
+.chart-card:hover, .chart-card:focus-visible { transform: translateY(-3px); border-color: rgba(96, 165, 250, 0.5); outline: none; }
+.chart-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; flex-shrink: 0; }
+.chart-card-head h3, .chart-modal-head h3 { margin: 0; font-size: 15px; font-weight: 600; color: #f3f4f6; }
+.chart-card-head small, .chart-modal-head small { color: #9aa3b5; font-size: 12px; }
+.chart-expand-hint { font-size: 11px; color: #60a5fa; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.chart-card:hover .chart-expand-hint, .chart-card:focus-visible .chart-expand-hint { opacity: 1; }
+.chart-card-body { flex: 1; min-height: 0; min-width: 0; }
+.chart-empty { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #9aa3b5; font-size: 13px; padding: 0 16px; }
+
+/* expanded view */
+.chart-modal-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.65); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.chart-modal {
+  width: min(1100px, 100%); max-height: 92vh; display: flex; flex-direction: column; color: #fff;
+  background: #1e2227; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.chart-modal-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 22px 8px; }
+.chart-modal-head h3 { font-size: 18px; }
+.chart-modal-head button { background: rgba(255, 255, 255, 0.08); color: #fff; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+.chart-modal-head button:hover { background: rgba(255, 255, 255, 0.18); }
+.chart-modal-body { padding: 8px 22px 22px; overflow: auto; min-height: 0; }
+.chart-tall { height: min(62vh, 480px); min-width: 0; }
+
+/* donut: chart + list side by side, stacks when narrow */
+.donut-wrap { height: 100%; display: flex; align-items: center; gap: 14px; }
+.donut-chart { position: relative; flex: 0 0 46%; height: 100%; min-width: 0; }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
+.donut-center small { color: #9aa3b5; font-size: 11px; }
+.donut-center b { font-size: 14px; max-width: 60%; overflow-wrap: anywhere; }
+.donut-list { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.donut-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d1d5db; }
+.donut-list li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.donut-list li b { color: #fff; font-weight: 500; white-space: nowrap; }
+.donut-list li i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.donut-list li.more { color: #60a5fa; font-size: 12px; }
+.donut-wrap.big { height: min(60vh, 460px); gap: 28px; }
+.donut-wrap.big .donut-chart { flex-basis: 50%; }
+.donut-wrap.big .donut-center b { font-size: 22px; }
+.donut-wrap.big .donut-list { gap: 10px; max-height: 100%; overflow-y: auto; }
+.donut-wrap.big .donut-list li { font-size: 15px; }
+@media (max-width: 700px) { .donut-wrap.big { flex-direction: column; height: auto; } .donut-wrap.big .donut-chart { height: 280px; flex-basis: auto; width: 100%; } }
