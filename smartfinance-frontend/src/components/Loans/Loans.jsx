@@ -18,6 +18,7 @@ const EMPTY = {
   interest_type: "reducing",
   tenure_months: "",
   start_date: "",
+  first_emi_date: "",
   emi_override: "",
 };
 
@@ -39,6 +40,7 @@ const Loans = () => {
   const [editId, setEditId] = useState(null);
   const [error, setError] = useState("");
   const [tab, setTab] = useState("loans"); // "loans" | "emis"
+  const [openHistory, setOpenHistory] = useState(null);
 
   const formIsEmi = EMI_TYPES.includes(form.loan_type);
 
@@ -85,6 +87,7 @@ const Loans = () => {
       principal: Number(form.principal),
       interest_rate: Number(form.interest_rate || 0),
       tenure_months: Number(form.tenure_months),
+      first_emi_date: form.first_emi_date || null,
       emi_override: form.emi_override === "" ? null : Number(form.emi_override),
       processing_fee: Number(form.processing_fee || 0),
       item_name: formIsEmi ? form.item_name : "",
@@ -115,6 +118,7 @@ const Loans = () => {
       interest_type: loan.interest_type,
       tenure_months: loan.tenure_months,
       start_date: loan.start_date,
+      first_emi_date: loan.first_emi_date || "",
       emi_override: loan.emi_override ?? "",
     });
     setError("");
@@ -138,6 +142,25 @@ const Loans = () => {
       fetchLoans();
     } catch (err) {
       alert(err.response?.data?.error || "Could not record the payment.");
+    }
+  };
+
+  const closeLoan = async (loan) => {
+    if (!window.confirm(`Close "${loan.name}"? It will leave Must Pay and its outstanding amount. Payments already recorded are kept.`)) return;
+    try {
+      await api.post(`loans/${loan.id}/close/`);
+      fetchLoans();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not close the loan.");
+    }
+  };
+
+  const reopenLoan = async (loan) => {
+    try {
+      await api.post(`loans/${loan.id}/reopen/`);
+      fetchLoans();
+    } catch (err) {
+      alert(err.response?.data?.error || "Could not reopen the loan.");
     }
   };
 
@@ -235,8 +258,11 @@ const Loans = () => {
             <label>Tenure (months) *
               <input type="number" min="1" name="tenure_months" value={form.tenure_months} onChange={handleChange} />
             </label>
-            <label>Loan start date * <small>(EMIs fall on this day each month, from next month)</small>
+            <label>Loan start date *
               <input type="date" name="start_date" value={form.start_date} onChange={handleChange} />
+            </label>
+            <label>First EMI date <small>(optional - leave empty if EMI 1 is due a month after the start date)</small>
+              <input type="date" name="first_emi_date" value={form.first_emi_date} onChange={handleChange} />
             </label>
             <label>Actual EMI (₹) <small>(optional – overrides the calculated one)</small>
               <input type="number" min="0" step="0.01" name="emi_override" value={form.emi_override} onChange={handleChange} />
@@ -285,11 +311,31 @@ const Loans = () => {
               <div><dt>Ends</dt><dd>{fmtDate(loan.end_date)}</dd></div>
             </dl>
 
+            {loan.payments.length > 0 && (
+              <div className="loan-history">
+                <button className="link" onClick={() => setOpenHistory(openHistory === loan.id ? null : loan.id)}>
+                  {openHistory === loan.id ? "Hide" : "Show"} payment history ({loan.emis_paid})
+                </button>
+                {openHistory === loan.id && (
+                  <ul>
+                    {loan.payments.map((p) => (
+                      <li key={p.id}>
+                        <span>EMI due {fmtDate(p.due_date)} · paid {fmtDate(p.paid_on)}</span>
+                        <b>{formatINR(p.amount)}</b>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
             <div className="loan-actions">
               {loan.status !== "Closed" && (
                 <button className="pay" onClick={() => markPaid(loan)}>Mark EMI paid</button>
               )}
-              {loan.emis_paid > 0 && <button onClick={() => undoPaid(loan)}>Undo last</button>}
+              {loan.emis_paid > 0 && !loan.closed_at && <button onClick={() => undoPaid(loan)}>Undo last</button>}
+              {loan.status !== "Closed" && <button onClick={() => closeLoan(loan)}>Close loan</button>}
+              {loan.closed_at && <button onClick={() => reopenLoan(loan)}>Reopen</button>}
               <button onClick={() => startEdit(loan)}>Edit</button>
               <button className="danger" onClick={() => deleteLoan(loan)}>Delete</button>
             </div>

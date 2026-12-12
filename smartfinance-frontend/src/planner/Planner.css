@@ -1,0 +1,56 @@
+/* Shared styles for the planner pages (budgets, cards, insurance, income, debts, tax, ...) */
+.pl-page { padding: 20px; color: #111827; }
+.pl-page h1 { margin-bottom: 4px; }
+.pl-sub { color: #666; margin: 0 0 14px; }
+.pl-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.pl-summary > div { background: #fff; color: #111; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,.1); display: flex; flex-direction: column; gap: 4px; }
+.pl-summary span { font-size: 12px; color: #666; }
+.pl-summary b { font-size: 20px; }
+.pl-summary small { color: #888; font-size: 11px; }
+.pl-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.pl-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 9px 15px; cursor: pointer; font-size: 14px; }
+.pl-btn.green { background: #16a34a; }
+.pl-btn.light { background: #f3f4f6; color: #111; border: 1px solid #ccc; padding: 6px 10px; font-size: 13px; }
+.pl-btn.danger { color: #dc2626; }
+.pl-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pl-form { display: flex; flex-direction: column; gap: 12px; background: #f9f9f9; color: #111; padding: 15px; border-radius: 10px; margin-bottom: 18px; max-width: 900px; }
+.pl-form h3 { margin: 0; }
+.pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.pl-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.pl-form label small { color: #777; font-weight: normal; }
+.pl-form input, .pl-form select, .pl-input { padding: 9px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; background: #fff; color: #111; }
+.pl-form .row { flex-direction: row; align-items: center; gap: 8px; }
+.pl-error { color: #dc2626; font-size: 13px; }
+.pl-note { color: #777; font-size: 12px; }
+.pl-empty { color: #666; }
+.pl-list { display: flex; flex-wrap: wrap; gap: 16px; }
+.pl-card { background: #fff; color: #111; border-radius: 12px; padding: 16px; width: 320px; box-shadow: 0 2px 6px rgba(0,0,0,.1); border-top: 4px solid #2563eb; display: flex; flex-direction: column; gap: 6px; }
+.pl-card.wide { width: 100%; max-width: 900px; }
+.pl-card h3 { margin: 0; font-size: 17px; }
+.pl-card small, .pl-muted { color: #666; }
+.pl-big { font-size: 22px; font-weight: 600; }
+.pl-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pl-badge { font-size: 11px; padding: 3px 8px; border-radius: 10px; background: #e8f5e9; color: #2e7d32; white-space: nowrap; align-self: flex-start; }
+.pl-badge.warn { background: #fef3c7; color: #b45309; }
+.pl-badge.bad { background: #fee2e2; color: #b91c1c; }
+.pl-badge.grey { background: #eee; color: #555; }
+.pl-bar { height: 9px; background: #e5e7eb; border-radius: 6px; overflow: hidden; }
+.pl-bar > i { display: block; height: 100%; background: #16a34a; }
+.pl-bar.near > i { background: #f59e0b; }
+.pl-bar.over > i, .pl-bar.high > i { background: #dc2626; }
+.pl-bar.watch > i { background: #f59e0b; }
+.pl-pos { color: #15803d; }
+.pl-neg { color: #b91c1c; }
+.pl-table { border-collapse: collapse; width: 100%; max-width: 900px; background: #fff; color: #111; border-radius: 10px; overflow: hidden; }
+.pl-table th, .pl-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+.pl-table th { background: #f3f4f6; }
+.pl-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.pl-tabs button { border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 16px; padding: 5px 13px; cursor: pointer; font-size: 13px; }
+.pl-tabs button.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+.pl-history { font-size: 12px; margin-top: 4px; }
+.pl-history ul { list-style: none; padding: 0; margin: 4px 0 0; }
+.pl-history li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #eee; }
+.pl-link { background: none; border: none; color: #1976d2; cursor: pointer; padding: 0; font-size: 12px; text-align: left; }
+.pl-inline { display: flex; gap: 6px; }
+.pl-inline input { flex: 1; min-width: 0; padding: 6px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #111; }
+.pl-page h1 { font-size: 28px; line-height: 1.2; margin-top: 0; }

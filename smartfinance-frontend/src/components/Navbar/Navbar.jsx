@@ -1,7 +1,9 @@
-import React from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { FaUserCircle, FaSignOutAlt } from "react-icons/fa";
+import { useAuth } from "../../auth/useAuth";
+import { displayName, initials } from "../../utils/user";
 import "./Navbar.css";
-
-const USER_NAME = "Kiran";
 
 // Short, general money habits. One is shown per day (rotates by day of year).
 const TIPS = [
@@ -36,6 +38,23 @@ const greeting = (hour) => {
 };
 
 const Navbar = () => {
+  const { user, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  // close the menu on outside click or Escape
+  useEffect(() => {
+    if (!open) return undefined;
+    const onClick = (e) => !menuRef.current?.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const now = new Date();
   const { text, emoji } = greeting(now.getHours());
   const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
@@ -48,7 +67,7 @@ const Navbar = () => {
     <header className="navbar">
       <div className="navbar-welcome">
         <h2>
-          {text}, <span className="navbar-name">{USER_NAME}</span>{" "}
+          {text}, <span className="navbar-name">{displayName(user)}</span>{" "}
           <span className="navbar-emoji" role="img" aria-label="greeting">{emoji}</span>
         </h2>
         <p className="navbar-date">{dateText}</p>
@@ -59,6 +78,22 @@ const Navbar = () => {
         <p>
           <span className="navbar-tip-title">Tip:</span> {tip}
         </p>
+      </div>
+
+      <div className="navbar-user" ref={menuRef}>
+        <button className="navbar-avatar" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} title={user.username}>
+          {initials(user)}
+        </button>
+        {open && (
+          <div className="navbar-menu" role="menu">
+            <div className="navbar-menu-head">
+              <b>{displayName(user)}</b>
+              <small>{user.email}</small>
+            </div>
+            <Link to="/account" role="menuitem" onClick={() => setOpen(false)}><FaUserCircle /> My account</Link>
+            <button role="menuitem" onClick={logout}><FaSignOutAlt /> Sign out</button>
+          </div>
+        )}
       </div>
     </header>
   );

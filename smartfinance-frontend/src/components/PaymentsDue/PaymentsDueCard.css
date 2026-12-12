@@ -1,0 +1,25 @@
+.due-card { cursor: pointer; grid-column: span 1; }
+.due-card:hover { border-color: rgba(251, 191, 36, 0.5); }
+.due-switch { display: flex; gap: 4px; }
+.due-switch button {
+  padding: 2px 8px; font-size: 11px; border-radius: 10px; cursor: pointer;
+  background: transparent; color: #b0b6c3; border: 1px solid rgba(255,255,255,0.15);
+}
+.due-switch button.on { background: #fbbf24; color: #111; border-color: #fbbf24; }
+.due-sub { font-size: 12px; color: #b0b6c3; margin-bottom: 8px; }
+.due-bar { height: 5px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+.due-bar div { height: 100%; background: #fbbf24; }
+
+.due-modal { width: 480px; max-width: 94vw; max-height: 85vh; overflow-y: auto; }
+.due-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.due-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.05);
+}
+.due-list li.paid { opacity: 0.6; }
+.due-list small { display: block; color: #b0b6c3; font-size: 11px; }
+.due-right { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.due-right button { padding: 4px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; }
+.due-right button.save { background: #10b981; color: #fff; }
+.due-right button.cancel { background: #2b3038; color: #fff; }
+.due-overdue { color: #fbbf24; display: block; margin-bottom: 8px; line-height: 1.4; }

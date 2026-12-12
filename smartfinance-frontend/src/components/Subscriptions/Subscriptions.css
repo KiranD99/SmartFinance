@@ -49,6 +49,30 @@
 .sub-renew.soon { color: #b45309; font-weight: 600; }
 .sub-actions { display: flex; gap: 8px; }
 .sub-actions button {
-  border: 1px solid #ccc; background: #f3f4f6; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px;
+  border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px;
 }
 .sub-actions .danger { color: #dc2626; }
+
+.sub-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.sub-toolbar .add-sub-btn { margin-bottom: 0; }
+.sub-filters { display: flex; gap: 6px; }
+.sub-filters button { border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 16px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.sub-filters button.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+.sub-card.cancelled { opacity: 0.7; }
+.sub-cycle.cancelled { background: #e5e7eb; color: #4b5563; }
+.sub-actions { flex-wrap: wrap; }
+.sub-pay { margin: 10px 0 4px; padding-top: 8px; border-top: 1px solid #eee; font-size: 13px; }
+.sub-pay-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+.sub-pay-row.paid { opacity: 0.65; }
+.sub-pay-row button { border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+.sub-pay-row button.pay { background: #16a34a; color: #fff; border-color: #16a34a; }
+.sub-history { margin: 6px 0; font-size: 12px; }
+.sub-history .link { background: none; border: none; color: #1976d2; cursor: pointer; padding: 0; font-size: 12px; }
+.sub-history ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.sub-history li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #eee; }
+
+.sub-summary small { font-size: 10px; color: #888; }
+
+.sub-card.paused { opacity: 0.8; border-top: 3px solid #f59e0b; }
+.sub-cycle.paused { background: #fef3c7; color: #b45309; }
+.sub-actions .pay { background: #16a34a; color: #fff; border-color: #16a34a; }

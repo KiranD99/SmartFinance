@@ -1,0 +1,59 @@
+.assets-page { padding: 20px; }
+.asset-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 6px; }
+.asset-summary > div {
+  background: #fff; color: #111; border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 4px;
+}
+.asset-summary span { font-size: 12px; color: #666; }
+.asset-summary b { font-size: 20px; }
+.asset-summary small { font-size: 10px; color: #888; }
+.asset-disclaimer { display: block; color: #777; margin-bottom: 14px; }
+.pos { color: #15803d; }
+.neg { color: #b91c1c; }
+
+.asset-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.add-asset-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+.asset-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.asset-filters button { border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 16px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.asset-filters button.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+.asset-form { display: flex; flex-direction: column; gap: 12px; background: #f9f9f9; color: #111; padding: 15px; border-radius: 10px; margin-bottom: 20px; max-width: 900px; }
+.asset-form h3 { margin: 0; }
+.asset-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.asset-form label small { color: #777; font-weight: normal; }
+.asset-form input, .asset-form select { padding: 9px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+.asset-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.asset-size { display: flex; gap: 6px; }
+.asset-size input { flex: 1; min-width: 0; }
+.asset-privacy { color: #777; }
+.save-asset-btn { background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer; align-self: flex-start; }
+.asset-error { color: #dc2626; font-size: 13px; }
+
+.asset-list { display: flex; flex-wrap: wrap; gap: 16px; }
+.asset-card { background: #fff; color: #111; border-radius: 12px; padding: 16px; width: 330px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-top: 4px solid #7c3aed; }
+.asset-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.asset-head h3 { margin: 0 0 2px; font-size: 17px; }
+.asset-head small, .asset-notes { color: #666; }
+.asset-size-badge { font-size: 11px; padding: 3px 8px; border-radius: 10px; background: #ede9fe; color: #6d28d9; white-space: nowrap; }
+.asset-value { font-size: 24px; font-weight: 600; margin: 10px 0 2px; }
+.asset-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 10px 0; }
+.asset-stats div { margin: 0; }
+.asset-stats dt { font-size: 11px; color: #777; }
+.asset-stats dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; }
+.asset-stats dd small { font-weight: 400; color: #666; }
+.asset-expiries { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
+.asset-expiry { font-size: 12px; padding: 3px 8px; border-radius: 6px; }
+.asset-expiry.ok { background: #e8f5e9; color: #2e7d32; }
+.asset-expiry.soon { background: #fef3c7; color: #b45309; }
+.asset-expiry.expired { background: #fee2e2; color: #b91c1c; }
+.asset-update { display: flex; gap: 6px; margin: 10px 0 6px; }
+.asset-update input { flex: 1; min-width: 0; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
+.asset-update button, .asset-actions button { border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+.asset-history { font-size: 12px; margin: 6px 0; }
+.asset-history .link { background: none; border: none; color: #1976d2; cursor: pointer; padding: 0; font-size: 12px; }
+.asset-history ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.asset-history li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #eee; }
+.asset-actions { display: flex; gap: 8px; margin-top: 8px; }
+.asset-actions .danger { color: #dc2626; }
+
+.asset-fixed { color: #777; font-size: 11px; }

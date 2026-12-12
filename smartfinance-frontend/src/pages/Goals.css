@@ -12,7 +12,7 @@
 .goal-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
 .goal-add-btn { background: #1976d2; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
 .goal-filters { display: flex; gap: 6px; flex-wrap: wrap; }
-.goal-filters button { border: 1px solid #ccc; background: #f3f4f6; border-radius: 16px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.goal-filters button { border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 16px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
 .goal-filters button.on { background: #1976d2; color: #fff; border-color: #1976d2; }
 
 .goal-form {

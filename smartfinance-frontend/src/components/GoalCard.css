@@ -120,7 +120,7 @@
 .goal-save { margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee; display: flex; flex-direction: column; gap: 6px; }
 .goal-save-row { display: flex; gap: 6px; }
 .goal-save-row input { flex: 1; min-width: 0; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
-.goal-save-row button { flex: 1; padding: 6px; border: 1px solid #ccc; background: #f3f4f6; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.goal-save-row button { flex: 1; padding: 6px; border: 1px solid #ccc; background: #f3f4f6; color: #111; border-radius: 6px; cursor: pointer; font-size: 13px; }
 .goal-save-row button.add { background: #2e7d32; color: #fff; border-color: #2e7d32; }
 .goal-msg { color: #c62828; }
 .goal-history { margin-top: 8px; font-size: 12px; }
