@@ -47,6 +47,8 @@ INSTALLED_APPS = [
     'savings',
     'budget',
     'analysis',
+    'planner',
+    'userauth',
 ]
 
 MIDDLEWARE = [
@@ -143,8 +145,26 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
-    # DEV MODE: open API. Switch to IsAuthenticated once the frontend logs in.
+    # everything needs a signed-in user; the login/register views open themselves up explicitly
     'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.AllowAny',
+        'rest_framework.permissions.IsAuthenticated',
     ),
+    'DEFAULT_THROTTLE_CLASSES': ('rest_framework.throttling.ScopedRateThrottle',),
+    'DEFAULT_THROTTLE_RATES': {
+        'login': '10/min',
+        'register': '20/hour',
+        'password': '10/hour',
+    },
 }
+
+from datetime import timedelta  # noqa: E402
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    'ROTATE_REFRESH_TOKENS': True,
+    'UPDATE_LAST_LOGIN': True,
+}
+
+# set DJANGO_ALLOW_REGISTRATION=false to stop new sign-ups
+ALLOW_REGISTRATION = os.environ.get('DJANGO_ALLOW_REGISTRATION', 'true').lower() in ('1', 'true', 'yes')
