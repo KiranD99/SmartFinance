@@ -108,3 +108,24 @@
 .status {
   pointer-events: none;
 }
+
+.status.halted { background: #fff3e0; color: #e65100; }
+.goal-card.halted { opacity: 0.75; }
+.goal-card { color: #111; }
+.delete-icon { color: #b91c1c; }
+.goal-notes { font-size: 13px; color: #555; margin: 0 0 6px; }
+.goal-figures { display: flex; gap: 24px; margin: 12px 0 4px; }
+.goal-figures small { display: block; font-size: 11px; color: #777; }
+.goal-figures b { font-size: 16px; }
+.goal-save { margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee; display: flex; flex-direction: column; gap: 6px; }
+.goal-save-row { display: flex; gap: 6px; }
+.goal-save-row input { flex: 1; min-width: 0; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
+.goal-save-row button { flex: 1; padding: 6px; border: 1px solid #ccc; background: #f3f4f6; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.goal-save-row button.add { background: #2e7d32; color: #fff; border-color: #2e7d32; }
+.goal-msg { color: #c62828; }
+.goal-history { margin-top: 8px; font-size: 12px; }
+.goal-history .link { background: none; border: none; color: #1976d2; cursor: pointer; padding: 0; font-size: 12px; }
+.goal-history ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.goal-history li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #eee; }
+.goal-history .pos { color: #2e7d32; }
+.goal-history .neg { color: #c62828; }

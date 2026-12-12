@@ -1,52 +1,54 @@
-.subscriptions-page {
-  padding: 20px;
+.subscriptions-page { padding: 20px; }
+
+.sub-summary {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px;
 }
+.sub-summary > div {
+  background: #fff; border-radius: 12px; padding: 14px 16px; color: #111;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 4px;
+}
+.sub-summary span { font-size: 12px; color: #666; }
+.sub-summary b { font-size: 20px; }
 
 .add-sub-btn {
-  background-color: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  cursor: pointer;
-  margin-bottom: 15px;
+  background-color: #2563eb; color: white; border: none; border-radius: 8px;
+  padding: 10px 16px; cursor: pointer; margin-bottom: 15px;
 }
 
 .sub-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #f9f9f9;
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 20px;
+  display: flex; flex-direction: column; gap: 12px; background: #f9f9f9; color: #111;
+  padding: 15px; border-radius: 10px; margin-bottom: 20px; max-width: 760px;
 }
-
-.sub-form input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+.sub-form h3 { margin: 0; }
+.sub-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.sub-form label small, .sub-hint { color: #777; font-weight: normal; }
+.sub-form input, .sub-form select {
+  padding: 9px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
 }
-
-.sub-form button {
-  background-color: #16a34a;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  cursor: pointer;
+.sub-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.save-sub-btn {
+  background-color: #16a34a; color: white; border: none; border-radius: 8px;
+  padding: 10px 16px; cursor: pointer; align-self: flex-start;
 }
+.sub-error { color: #dc2626; font-size: 13px; }
 
-.sub-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
+.sub-list { display: flex; flex-wrap: wrap; gap: 15px; }
 .sub-card {
-  background-color: #fff;
-  border-radius: 12px;
-  padding: 15px;
+  background-color: #fff; border-radius: 12px; padding: 16px; width: 280px; color: #111;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  width: 250px;
 }
+.sub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sub-head h3 { margin: 0; font-size: 17px; }
+.sub-card small { color: #666; }
+.sub-cycle { font-size: 11px; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
+.sub-cycle.monthly { background: #e5edff; color: #1d4ed8; }
+.sub-cycle.yearly { background: #fef3c7; color: #b45309; }
+.sub-price { font-size: 22px; font-weight: 600; margin: 10px 0 2px; }
+.sub-price span { font-size: 13px; font-weight: 400; color: #666; }
+.sub-renew { font-size: 13px; margin: 8px 0; }
+.sub-renew.soon { color: #b45309; font-weight: 600; }
+.sub-actions { display: flex; gap: 8px; }
+.sub-actions button {
+  border: 1px solid #ccc; background: #f3f4f6; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px;
+}
+.sub-actions .danger { color: #dc2626; }

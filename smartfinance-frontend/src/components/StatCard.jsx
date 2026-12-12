@@ -1,4 +1,5 @@
 import "./StatCard.css";
+import { formatINR } from "../utils/currency";
 
 const StatCard = ({
     title,
@@ -7,16 +8,23 @@ const StatCard = ({
     deltaLabel = "from last month",
     isPositive = true,
     icon, 
+    onClick,
 }) => {
     return (
-        <div className="stat-card">
+        <div
+            className={`stat-card${onClick ? " clickable" : ""}`}
+            onClick={onClick}
+            onKeyDown={onClick ? (e) => (e.key === "Enter" || e.key === " ") && onClick() : undefined}
+            role={onClick ? "button" : undefined}
+            tabIndex={onClick ? 0 : undefined}
+        >
             <div className="stat-card-header">
-                <h4>{title}</h4>
+                <h4>{title}{onClick && <span className="stat-edit-hint"> ✎ edit</span>}</h4>
                 {icon && <span className="stat-icon">{icon}</span>}
             </div>
 
             <div className="stat-value">
-                ₹{Number(value).toLocaleString()}
+                {formatINR(value)}
             </div>
             {delta!== null &&(
                 <div className={`stat-delta ${isPositive ? "positive" : "negative"}`}>

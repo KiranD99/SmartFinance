@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard'; // <-- use Dashboard page
 import Accounts from './pages/Accounts';
 import Transactions from './pages/Transactions';
 import Goals from './pages/Goals';
+import Rentals from './pages/Rentals';
 import Investments from './components/Investments/Investments';
 import Loans from './components/Loans/Loans';
 import Subscriptions from './components/Subscriptions/Subscriptions';
@@ -27,6 +28,7 @@ function App() {
   <Route path="/investments" element={<Investments />} />
   <Route path="/loans" element={<Loans />} />
   <Route path="/subscriptions" element={<Subscriptions />} />
+  <Route path="/rentals" element={<Rentals />} />
 </Routes>
           </div>
         </div>

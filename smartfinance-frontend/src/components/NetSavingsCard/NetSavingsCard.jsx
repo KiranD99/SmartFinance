@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./NetSavingsCard.css";
+import { formatINR } from "../../utils/currency";
 
 const NetSavingsCard = ({ monthlyIncome, monthlyExpense, previousIncome = 0, previousExpense = 0 }) => {
   const [netSavings, setNetSavings] = useState(0);
@@ -23,7 +24,7 @@ const NetSavingsCard = ({ monthlyIncome, monthlyExpense, previousIncome = 0, pre
     <div className="savings-card">
       <h3>Net Savings</h3>
       <p className={`savings-amount ${netSavings >= 0 ? "positive" : "negative"}`}>
-        ₹{netSavings.toLocaleString()}
+        {formatINR(netSavings)}
       </p>
 
       {growth !== null && (

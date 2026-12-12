@@ -50,3 +50,5 @@
   font-weight: 600;
   color: #111827; /* gray-900 */
 }
+.dashboard-month { margin-bottom: 14px; }
+.dashboard-month input { padding: 4px 8px; }

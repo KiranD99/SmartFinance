@@ -1,11 +1,65 @@
 .navbar {
-  height: 100px;
   width: 100%;
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  background-color:rgb(22, 22, 35);
-  border-bottom: 2px solid #000; /* Black outline at bottom */
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 24px;
+  background: linear-gradient(120deg, rgb(22, 22, 35) 0%, rgb(34, 30, 66) 55%, rgb(28, 58, 76) 100%);
+  border-bottom: 2px solid #000;
   box-sizing: border-box;
   color: white;
+}
+
+.navbar-welcome h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.navbar-name {
+  background: linear-gradient(90deg, #6ee7b7, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.navbar-date {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: #aab3c5;
+}
+
+.navbar-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.navbar-tip-icon {
+  font-size: 16px;
+}
+
+.navbar-tip p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #e5e9f2;
+}
+
+.navbar-tip-title {
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .navbar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .navbar-tip { max-width: 100%; }
 }

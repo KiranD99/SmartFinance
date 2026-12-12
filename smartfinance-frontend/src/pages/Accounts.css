@@ -1,30 +1,24 @@
-.accounts-page {
-  padding: 24px;
+.accounts-page { padding: 24px; }
+
+.account-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.account-summary > div {
+  background: #fff; color: #111; border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 4px;
 }
+.account-summary span { font-size: 12px; color: #666; }
+.account-summary b { font-size: 22px; }
+.account-summary small { font-size: 11px; color: #888; }
+
+.account-add-btn { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer; margin-bottom: 15px; }
 
 .account-form {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+  background: #f9f9f9; color: #111; padding: 15px; border-radius: 10px; margin-bottom: 20px; max-width: 900px;
 }
+.account-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.account-form label small { color: #777; font-weight: normal; }
+.account-form input, .account-form select { padding: 9px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+.account-form button { background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer; align-self: end; }
+.account-form-error { color: #dc2626; font-size: 13px; grid-column: 1 / -1; }
 
-.account-form input {
-  padding: 8px;
-}
-
-.account-form button {
-  padding: 8px 16px;
-}
-
-.total-balance {
-  margin-bottom: 20px;
-  font-weight: bold;
-  font-size: 18px;
-}
-
-/* 🔥 KEY PART */
-.accounts-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
+.accounts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }

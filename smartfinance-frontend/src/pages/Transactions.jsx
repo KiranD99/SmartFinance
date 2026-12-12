@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import api from "../api/api";
 import "./Transactions.css";
+import { formatINR } from "../utils/currency";
+import ImportStatement from "../components/ImportStatement/ImportStatement";
 
 const EXPENSE_CATEGORIES = [
   "Food",
@@ -29,6 +31,7 @@ const Transactions = () => {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("expense");
+  const [txDate, setTxDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [category, setCategory] = useState(EXPENSE_CATEGORIES[0]);
   const [transactions, setTransactions] = useState([]);
 
@@ -52,6 +55,7 @@ const Transactions = () => {
         category,
         amount: Number(amount),
         type,
+        date: txDate,
       });
 
       setDescription("");
@@ -115,7 +119,7 @@ const Transactions = () => {
 
         <input
           type="number"
-          placeholder="Amount"
+          placeholder="Amount (₹)"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           required
@@ -129,8 +133,17 @@ const Transactions = () => {
           <option value="income">Income</option>
         </select>
 
+        <input
+          type="date"
+          value={txDate}
+          onChange={(e) => setTxDate(e.target.value)}
+          required
+        />
+
         <button type="submit">Add</button>
       </form>
+
+      <ImportStatement onImported={fetchTransactions} />
 
       {/* LIST SECTION */}
       <table className="transactions-table">
@@ -152,8 +165,7 @@ const Transactions = () => {
               <td>{tx.description}</td>
               <td>{tx.category}</td>
               <td>
-                {tx.type === "expense" ? "-" : "+"}₹{" "}
-                {Number(tx.amount).toLocaleString()}
+                {tx.type === "expense" ? "-" : "+"}{formatINR(tx.amount)}
               </td>
               <td>{tx.type}</td>
               <td>

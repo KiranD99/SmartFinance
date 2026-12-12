@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { formatINR } from "../../utils/currency";
 
 const YearlyFinanceChart = () => {
   const [chartData, setChartData] = useState([]);
@@ -23,7 +24,7 @@ const YearlyFinanceChart = () => {
     <ResponsiveContainer width="100%" height={300}>
       <LineChart data={chartData} margin={{ top: 20, right: 30, bottom: 20, left: 0 }}>
         <XAxis dataKey="month" />
-        <YAxis />
+        <YAxis tickFormatter={formatINR} width={90} />
         <Tooltip />
         <Legend />
         <Line type="monotone" dataKey="income" stroke="#2196f3" />

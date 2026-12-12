@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import api from "../../api/api";
 import IncomeExpenseTooltip from "./IncomeExpenseTooltip";
 import "./IncomeExpenseBarChart.css";
+import { formatINR } from "../../utils/currency";
 
 const IncomeExpenseBarChart = () => {
   const [data, setData] = useState([]);
@@ -28,7 +29,7 @@ const IncomeExpenseBarChart = () => {
       <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data}>
           <XAxis dataKey="month" />
-          <YAxis />
+          <YAxis tickFormatter={formatINR} width={90} />
 
           {/* 🔥 KEY FIX */}
           <Tooltip
