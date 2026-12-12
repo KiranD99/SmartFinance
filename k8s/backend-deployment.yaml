@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: smartfinance_backend
+  name: smartfinance-backend
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: smartfinance_backend
+      app: smartfinance-backend
   template:
     metadata:
       labels:
-        app: smartfinance_backend
+        app: smartfinance-backend
     spec:
       containers:
         - name: backend

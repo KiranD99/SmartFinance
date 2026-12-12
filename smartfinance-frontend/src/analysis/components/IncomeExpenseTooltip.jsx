@@ -1,3 +1,4 @@
+import { formatINR } from "../../utils/currency";
 const IncomeExpenseTooltip = ({ active, payload, label }) => {
   if (!active || !payload || !payload.length) return null;
 
@@ -17,13 +18,13 @@ const IncomeExpenseTooltip = ({ active, payload, label }) => {
 
       {dataKey === "income" && (
         <div style={{ color: "#22C55E", marginTop: 6 }}>
-          Income: ₹{value.toLocaleString()}
+          Income: {formatINR(value)}
         </div>
       )}
 
       {dataKey === "expense" && (
         <div style={{ color: "#EF4444", marginTop: 6 }}>
-          Expense: ₹{value.toLocaleString()}
+          Expense: {formatINR(value)}
           <br />
           Used:{" "}
           {row.income > 0

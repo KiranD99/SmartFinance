@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import api from "../api/api";
 import AccountCard from "../components/AccountCard";
-import StatCard from "../components/StatCard";
+import { ACCOUNT_TYPES, TYPE_LABEL } from "../data/accountTypes";
+import { formatINR } from "../utils/currency";
 import "./Accounts.css";
 
-const Accounts = () => {
-  const [bankName, setBankName] = useState("");
-  const [bankBalance, setBankBalance] = useState("");
-  const [accounts, setAccounts] = useState([]);
+const EMPTY = { bank_name: "", account_type: "Savings", last4: "", balance: "" };
 
-  // Fetch all accounts
+const Accounts = () => {
+  const [accounts, setAccounts] = useState([]);
+  const [form, setForm] = useState(EMPTY);
+  const [showForm, setShowForm] = useState(false);
+  const [error, setError] = useState("");
+
   const fetchAccounts = async () => {
     try {
       const res = await api.get("accounts/");
@@ -18,95 +21,91 @@ const Accounts = () => {
       console.error("Fetch error:", err);
     }
   };
+  useEffect(() => {
+    fetchAccounts();
+  }, []);
 
-  // Add account
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
   const handleAdd = async (e) => {
     e.preventDefault();
-
     try {
-      await api.post("accounts/", {
-        bank_name: bankName.trim(),
-        balance: Number(bankBalance),
-      });
-
-      setBankName("");
-      setBankBalance("");
+      await api.post("accounts/", { ...form, bank_name: form.bank_name.trim(), balance: Number(form.balance) });
+      setForm(EMPTY);
+      setError("");
+      setShowForm(false);
       fetchAccounts();
     } catch (err) {
-      console.error("Create error:", err.response?.data);
+      const data = err.response?.data;
+      setError(data ? Object.values(data).flat().join(" ") : "Could not add the account.");
     }
   };
 
-  // Delete account
-  const handleDelete = async (id) => {
+  const handleDelete = async (account) => {
+    if (!window.confirm(`Delete ${account.bank_name}? Its balance will no longer count in your total.`)) return;
     try {
-      await api.delete(`accounts/${id}/`);
+      await api.delete(`accounts/${account.id}/`);
       fetchAccounts();
     } catch (err) {
       console.error("Delete error:", err);
     }
   };
 
-  // Update account after edit
-  const handleUpdate = (updatedAccount) => {
-    setAccounts((prevAccounts) =>
-      prevAccounts.map((acc) =>
-        acc.id === updatedAccount.id ? updatedAccount : acc
-      )
+  // keep the list sorted by balance after an edit
+  const handleUpdate = (updated) =>
+    setAccounts((prev) =>
+      prev.map((a) => (a.id === updated.id ? updated : a)).sort((a, b) => Number(b.balance) - Number(a.balance))
     );
-  };
 
-  // Total balance (derived state)
-  const totalBalance = accounts.reduce(
-    (sum, acc) => sum + Number(acc.balance),
-    0
-  );
-
-  useEffect(() => {
-    fetchAccounts();
-  }, []);
+  const totalBalance = accounts.reduce((sum, a) => sum + Number(a.balance), 0);
+  const largest = accounts[0];
 
   return (
     <div className="accounts-page">
       <h2>Accounts</h2>
+      <p>The balance in each of your bank accounts. Update a balance whenever it changes.</p>
 
-      {/* ADD ACCOUNT */}
-      <form className="account-form" onSubmit={handleAdd}>
-        <input
-          type="text"
-          placeholder="Bank Name"
-          value={bankName}
-          onChange={(e) => setBankName(e.target.value)}
-          required
-        />
-
-        <input
-          type="number"
-          placeholder="Bank Balance"
-          value={bankBalance}
-          onChange={(e) => setBankBalance(e.target.value)}
-          required
-        />
-
-        <button type="submit">Add</button>
-      </form>
-
-      {/* ACCOUNT STAT CARD */}
-      <div className="account-stats">
-        <StatCard
-          title="Total Account Balance"
-          value={totalBalance}
-          delta={null}
-          icon="🏦"
-        />
+      <div className="account-summary">
+        <div><span>Total balance</span><b>{formatINR(totalBalance)}</b></div>
+        <div><span>Accounts</span><b>{accounts.length}</b></div>
+        {largest && (
+          <div><span>Highest balance</span><b>{formatINR(largest.balance)}</b><small>{largest.bank_name}</small></div>
+        )}
       </div>
 
-      {/* ACCOUNTS GRID */}
+      <button className="account-add-btn" onClick={() => setShowForm(!showForm)}>
+        {showForm ? "Cancel" : "+ Add Account"}
+      </button>
+
+      {showForm && (
+        <form className="account-form" onSubmit={handleAdd}>
+          <label>Bank name *
+            <input name="bank_name" placeholder="e.g. State Bank of India" value={form.bank_name} onChange={change} required />
+          </label>
+          <label>Account type
+            <select name="account_type" value={form.account_type} onChange={change}>
+              {ACCOUNT_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t] || t}</option>)}
+            </select>
+          </label>
+          <label>Last 4 digits <small>(optional - never enter the full number)</small>
+            <input name="last4" maxLength={4} placeholder="1234" value={form.last4} onChange={change} />
+          </label>
+          <label>Current balance (₹) *
+            <input type="number" step="0.01" name="balance" value={form.balance} onChange={change} required />
+          </label>
+          {error && <div className="account-form-error">{error}</div>}
+          <button type="submit">Add account</button>
+        </form>
+      )}
+
+      {accounts.length === 0 && <p>No accounts yet.</p>}
+
       <div className="accounts-grid">
         {accounts.map((account) => (
           <AccountCard
             key={account.id}
             account={account}
+            totalBalance={totalBalance}
             onDelete={handleDelete}
             onUpdate={handleUpdate}
           />

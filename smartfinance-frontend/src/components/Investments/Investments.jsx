@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import api from "../../api/api";
 import "./Investments.css";
+import { formatINR } from "../../utils/currency";
 
 const Investments = () => {
   const [investments, setInvestments] = useState([]);
@@ -122,7 +123,7 @@ const Investments = () => {
           <input
             type="number"
             name="amount"
-            placeholder="Amount Invested"
+            placeholder="Amount Invested (₹)"
             value={newInvestment.amount}
             onChange={handleInputChange}
           />
@@ -149,7 +150,7 @@ const Investments = () => {
         {investments.map((inv) => (
           <div className="investment-card" key={inv.id}>
             <h3>{inv.name_of_investment}</h3>
-            <p>Amount: ${inv.amount}</p>
+            <p>Amount: {formatINR(inv.amount)}</p>
             <p>Date: {inv.date_of_investment}</p>
             {inv.return_rate && <p>Return Rate: {inv.return_rate}</p>}
             <div className="investment-actions">

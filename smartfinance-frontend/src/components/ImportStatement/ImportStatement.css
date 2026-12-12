@@ -1,0 +1,21 @@
+.import-box { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+.import-box h3 { margin: 0 0 4px; }
+.import-help { margin: 0 0 12px; font-size: 13px; opacity: 0.75; }
+.import-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.import-box button { background: #28a745; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; }
+.import-box button.secondary { background: #6c757d; }
+.import-box button:disabled { opacity: 0.5; cursor: not-allowed; }
+.import-error { color: #dc3545; margin-top: 10px; }
+.import-success { color: #28a745; margin-top: 10px; }
+.import-summary { display: flex; flex-wrap: wrap; gap: 16px; margin: 14px 0 8px; font-size: 14px; }
+.import-summary .in { color: #28a745; }
+.import-summary .out { color: #dc3545; }
+.import-table-wrap { max-height: 360px; overflow: auto; }
+.import-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.import-table th, .import-table td { border: 1px solid #ddd; padding: 5px 8px; text-align: left; }
+.import-table tr.dup { opacity: 0.5; }
+.import-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.import-mapping table { font-size: 12px; border-collapse: collapse; margin-bottom: 10px; }
+.import-mapping td { border: 1px solid #ddd; padding: 3px 6px; }
+.import-mapping-fields { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.import-mapping-fields label { display: flex; flex-direction: column; font-size: 12px; gap: 3px; }

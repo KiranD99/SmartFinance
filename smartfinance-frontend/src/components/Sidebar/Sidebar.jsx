@@ -1,15 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { FaPiggyBank, FaChartPie, FaWallet, FaCoins } from "react-icons/fa";
 import "./Sidebar.css";
 
 const Sidebar = () => {
-  const [currency, setCurrency] = useState("USD");
-
-  const handleCurrencyChange = (e) => {
-    setCurrency(e.target.value);
-  };
-
   return (
     <div className="sidebar">
       {/* Logo */}
@@ -30,22 +24,12 @@ const Sidebar = () => {
           <Link to="/transactions" className="sidebar-btn"><FaChartPie className="icon" /> Transactions</Link>
           <Link to="/goals" className="sidebar-btn"><FaChartPie className="icon" /> Goals</Link>
           <Link to="/investments" className="sidebar-btn"><FaChartPie className="icon" /> Investments</Link>
-          <Link to="/loans" className="sidebar-btn"><FaChartPie className="icon" /> Loans</Link>
+          <Link to="/loans" className="sidebar-btn"><FaChartPie className="icon" /> Loans &amp; EMIs</Link>
           <Link to="/subscriptions" className="sidebar-btn"><FaChartPie className="icon" /> Subscriptions</Link>
+          <Link to="/rentals" className="sidebar-btn"><FaChartPie className="icon" /> Rentals</Link>
         </nav>
       </div>
 
-      {/* Currency Section */}
-      <div className="sidebar-section">
-        <h3 className="sidebar-section-title">Currency</h3>
-        <div className="currency-selector">
-          <select value={currency} onChange={handleCurrencyChange} className="currency-dropdown">
-            <option value="USD">USD</option>
-            <option value="INR">INR</option>
-          </select>
-          <button className="currency-btn">Select</button>
-        </div>
-      </div>
     </div>
   );
 };

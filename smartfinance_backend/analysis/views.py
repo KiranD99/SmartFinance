@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
@@ -66,14 +67,47 @@ class NetSavingsStatView(APIView):
             print(f"Net Savings Error: {e}")
             return Response({"net_savings": 0}, status=500)
 
+def _parse_month(value):
+    """'YYYY-MM' -> (year, month); anything else -> (None, None) meaning current month."""
+    try:
+        y, m = str(value).split("-")
+        y, m = int(y), int(m)
+        if 1 <= m <= 12 and 2000 <= y <= 2100:
+            return y, m
+    except ValueError:
+        pass
+    return None, None
+
+
 class DashboardSummaryView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = [] # 🔓 Added
 
     def get(self, request):
         try:
-            data = dashboard_summary(request.user)
+            y, m = _parse_month(request.GET.get("month"))
+            data = dashboard_summary(request.user, y, m)
             return Response(data)
         except Exception as e:
             print(f"Dashboard Summary Error: {e}")
             return Response({"total_balance": 0, "monthly_income": 0}, status=500)
+
+
+class CurrentMonthIncomeView(APIView):
+    """Set (create or overwrite) the income received for the current month."""
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def put(self, request):
+        from api.models import MonthlyIncome
+        try:
+            amount = Decimal(str(request.data.get("amount")))
+        except (InvalidOperation, TypeError):
+            return Response({"error": "amount must be a number"}, status=400)
+        if not amount.is_finite() or amount < 0 or amount >= Decimal("100000000"):
+            return Response({"error": "amount must be between 0 and 9,99,99,999.99"}, status=400)
+
+        y, m = _parse_month(request.data.get("month"))
+        month = date(y, m, 1) if y else date.today().replace(day=1)
+        MonthlyIncome.objects.update_or_create(month=month, defaults={"amount": amount})
+        return Response(dashboard_summary(request.user, y, m))

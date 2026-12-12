@@ -10,6 +10,7 @@ import {
 import { useEffect, useState } from "react";
 import api from "../../api/api";
 import "./IncomeExpenseSavingsLineChart.css";
+import { formatINR } from "../../utils/currency";
 
 // Custom tooltip (separate per line)
 const CustomTooltip = ({ active, payload, label }) => {
@@ -27,7 +28,7 @@ const CustomTooltip = ({ active, payload, label }) => {
     <div className="line-tooltip">
       <div className="tooltip-month">{label}</div>
       <div className={`tooltip-value ${dataKey}`}>
-        {labelText}: ₹{value.toLocaleString()}
+        {labelText}: {formatINR(value)}
       </div>
     </div>
   );
@@ -50,7 +51,7 @@ const IncomeExpenseSavingsLineChart = () => {
       <ResponsiveContainer width="100%" height={380}>
         <LineChart data={data}>
           <XAxis dataKey="month" />
-          <YAxis />
+          <YAxis tickFormatter={formatINR} width={90} />
           <Legend />
 
           {/* 🔥 IMPORTANT: separate hover */}

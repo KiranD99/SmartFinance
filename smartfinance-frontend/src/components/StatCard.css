@@ -62,3 +62,30 @@
 .stat-delta.negative {
   color: #ff5c5c; /* red */
 }
+
+.stat-card.clickable { cursor: pointer; }
+.stat-card.clickable:hover { border-color: rgba(61, 220, 151, 0.5); }
+.stat-edit-hint { font-size: 11px; color: #3ddc97; margin-left: 6px; }
+
+/* Income edit modal */
+.income-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.income-modal {
+  background: #1e2227; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
+  padding: 24px; width: 340px; color: #fff;
+}
+.income-modal h3 { margin: 0 0 6px; }
+.income-modal p { margin: 0 0 14px; color: #b0b6c3; font-size: 13px; }
+.income-modal input {
+  width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15); background: #14171b; color: #fff; font-size: 16px;
+}
+.income-modal-error { color: #ff5c5c; font-size: 13px; margin-top: 8px; }
+.income-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.income-modal-actions button {
+  padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-weight: 500;
+}
+.income-modal-actions .save { background: #10b981; color: #fff; }
+.income-modal-actions .cancel { background: #2b3038; color: #fff; }
