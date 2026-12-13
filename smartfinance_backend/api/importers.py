@@ -135,25 +135,77 @@ def _read_xlsx(data):
     return [list(r) for r in ws.iter_rows(values_only=True)]
 
 
+MAX_PDF_PAGES = 300
+
+# One transaction per block of text lines (PhonePe and similar apps), e.g.
+#   Dec 13, 2026 Paid to Some Shop DEBIT ₹118
+#   10:03 PM Transaction ID T2612...
+_DATE_PAT = (
+    r"(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}"            # 13/12/2026, 13-12-26
+    r"|\d{1,2}[ -][A-Za-z]{3,9},? \d{2,4}"          # 13 Dec 2026, 13 Dec, 2026
+    r"|[A-Za-z]{3,9} \d{1,2},? \d{4})"              # Dec 13, 2026
+)
+_BLOCK_START = re.compile(
+    rf"^({_DATE_PAT})\s+(.+?)\s+(DEBIT|CREDIT)\s+(?:₹|Rs\.?|INR)?\s*([\d,]+(?:\.\d{{1,2}})?)\s*$",
+    re.IGNORECASE,
+)
+_TIME_LINE = re.compile(r"^\d{1,2}:\d{2}(:\d{2})?\s*([AP]M)?\b", re.IGNORECASE)
+
+
+def _text_block_rows(page_texts):
+    """Rows for the usual column mapper, built from 'date ... DEBIT/CREDIT amount' text blocks.
+    A description that wraps onto the next line is joined back together."""
+    rows = []
+    starts_with_date = re.compile(rf"^{_DATE_PAT}\s")
+    for text in page_texts:
+        current = None   # block being filled (description may wrap after the amount)
+        pending = None   # a dated line whose type/amount is on the next line
+        for raw in text.splitlines():
+            line = raw.strip()
+            m = _BLOCK_START.match(line)
+            if m is None and pending is not None:
+                m = _BLOCK_START.match(pending + " " + line)  # name wrapped before the amount
+            pending = None
+            if m:
+                current = [m.group(1), m.group(2).strip(), m.group(3).upper(), m.group(4)]
+                rows.append(current)
+            elif starts_with_date.match(line):
+                pending = line
+                current = None
+            elif current is not None:
+                if _TIME_LINE.match(line) or not line:
+                    current = None  # the details part of the block starts here
+                elif not re.match(r"^(page \d+ of \d+|this is a system generated|date\b)", line, re.I):
+                    current[1] += " " + line  # wrapped description
+    if rows:
+        rows.insert(0, ["Date", "Description", "Type", "Amount"])
+    return rows
+
+
 def _read_pdf(data):
     import pdfplumber
-    rows, text = [], ""
+    rows, text, page_texts = [], "", []
     try:
         with pdfplumber.open(io.BytesIO(data)) as pdf:
-            for i, page in enumerate(pdf.pages[:50]):
+            for i, page in enumerate(pdf.pages[:MAX_PDF_PAGES]):
+                page_text = page.extract_text() or ""
+                page_texts.append(page_text)
                 if i == 0:
-                    text = page.extract_text() or ""
-                for table in page.extract_tables():
-                    rows.extend(table)
+                    text = page_text
+                if i < 50:  # ruled bank tables are small; the text-block reader below has no such limit
+                    for table in page.extract_tables():
+                        rows.extend(table)
     except Exception as exc:
         name = type(exc).__name__
         if "Password" in name or "Encrypt" in str(exc):
             raise ImportError_("Password-protected PDFs aren't supported yet.")
         raise ImportError_("Could not read the PDF.")
     if not rows:
+        rows = _text_block_rows(page_texts)
+    if not rows:
         raise ImportError_(
-            "No transaction table found in this PDF. Scanned/image PDFs aren't supported; "
-            "try downloading the CSV/Excel version instead."
+            "Couldn't find any transactions in this PDF. It may be a scanned/image PDF or a layout "
+            "we don't recognise - try the CSV/Excel version instead."
         )
     return rows, text
 
